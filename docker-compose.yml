@@ -1,0 +1,49 @@
+version: "3.9"
+
+services:
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./data:/data
+      - ./output:/app/output
+      - ./pos_transactions.csv:/app/pos_transactions.csv:ro
+      - ./store_layout.json:/app/store_layout.json:ro
+    environment:
+      - DB_PATH=/data/store_intelligence.db
+      - POS_CSV=/app/pos_transactions.csv
+      - YOLO_MODEL=yolov8n.pt
+      - FRAME_SKIP=3
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 20s
+    restart: unless-stopped
+
+  # Optional: run the detection pipeline against clips and ingest
+  pipeline:
+    build:
+      context: .
+      dockerfile: Dockerfile.pipeline
+    volumes:
+      - ./clips:/clips:ro
+      - ./output:/output
+      - ./pos_transactions.csv:/app/pos_transactions.csv:ro
+      - ./store_layout.json:/app/store_layout.json:ro
+    environment:
+      - API_URL=http://api:8000
+      - OUTPUT_DIR=/output
+      - SIMULATE=false          # set to false if actual video clips are present
+    depends_on:
+      api:
+        condition: service_healthy
+    profiles:
+      - pipeline               # only runs with: docker compose --profile pipeline up
+
+volumes:
+  data:

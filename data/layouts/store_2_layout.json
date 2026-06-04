@@ -1,0 +1,193 @@
+{
+  "store_id": "STORE_BLR_002",
+  "store_name": "Brigade_Bangalore",
+  "city": "Bangalore",
+  "address": "Brigade Road, Bangalore",
+  "open_hours": {
+    "open": "11:00",
+    "close": "22:00"
+  },
+  "cameras": [
+    {
+      "camera_id": "CAM_ENTRY_01",
+      "type": "entry_exit",
+      "description": "Entry/Exit threshold camera - left side glass door",
+      "zones_covered": ["ENTRY_EXIT"]
+    },
+    {
+      "camera_id": "CAM_FLOOR_01",
+      "type": "main_floor",
+      "description": "Main floor overview camera covering FOH and brand bays",
+      "zones_covered": ["FOH", "TOP_BRANDS", "BOTTOM_BRANDS", "NAIL_FRAGRANCE", "MAKEUP_UNIT"]
+    },
+    {
+      "camera_id": "CAM_BILLING_01",
+      "type": "billing",
+      "description": "Billing counter and PMU area camera",
+      "zones_covered": ["BILLING", "PMU"]
+    }
+  ],
+  "zones": [
+    {
+      "zone_id": "ENTRY_EXIT",
+      "zone_name": "Entry/Exit",
+      "sku_zone": "ENTRY",
+      "description": "Store entry and exit threshold",
+      "camera_ids": ["CAM_ENTRY_01"]
+    },
+    {
+      "zone_id": "EB_KOREAN",
+      "zone_name": "EB Korean",
+      "sku_zone": "SKINCARE",
+      "description": "EB Korean brand bay - top left wall",
+      "camera_ids": ["CAM_FLOOR_01"]
+    },
+    {
+      "zone_id": "THE_FACE_SHOP",
+      "zone_name": "The Face Shop",
+      "sku_zone": "SKINCARE",
+      "description": "The Face Shop brand bay",
+      "camera_ids": ["CAM_FLOOR_01"]
+    },
+    {
+      "zone_id": "GOOD_VIBES",
+      "zone_name": "Good Vibes",
+      "sku_zone": "SKINCARE",
+      "description": "Good Vibes brand bay",
+      "camera_ids": ["CAM_FLOOR_01"]
+    },
+    {
+      "zone_id": "DERMDOC",
+      "zone_name": "DermDoc",
+      "sku_zone": "SKINCARE",
+      "description": "DermDoc brand bay",
+      "camera_ids": ["CAM_FLOOR_01"]
+    },
+    {
+      "zone_id": "MINIMALIST",
+      "zone_name": "Minimalist",
+      "sku_zone": "SKINCARE",
+      "description": "Minimalist brand bay",
+      "camera_ids": ["CAM_FLOOR_01"]
+    },
+    {
+      "zone_id": "AQUALOGICA",
+      "zone_name": "Aqualogica",
+      "sku_zone": "SKINCARE",
+      "description": "Aqualogica brand bay",
+      "camera_ids": ["CAM_FLOOR_01"]
+    },
+    {
+      "zone_id": "LAKME_SKIN",
+      "zone_name": "Lakme Skin",
+      "sku_zone": "SKINCARE",
+      "description": "Lakme Skin brand bay",
+      "camera_ids": ["CAM_FLOOR_01"]
+    },
+    {
+      "zone_id": "ACCESSORIES",
+      "zone_name": "Accessories",
+      "sku_zone": "ACCESSORIES",
+      "description": "Accessories zone - top right",
+      "camera_ids": ["CAM_FLOOR_01"]
+    },
+    {
+      "zone_id": "FRAGRANCE",
+      "zone_name": "Fragrance",
+      "sku_zone": "FRAGRANCE",
+      "description": "Fragrance section",
+      "camera_ids": ["CAM_FLOOR_01"]
+    },
+    {
+      "zone_id": "NAIL_UNIT",
+      "zone_name": "Nail Unit",
+      "sku_zone": "NAIL",
+      "description": "Nail unit / nail counter area",
+      "camera_ids": ["CAM_FLOOR_01"]
+    },
+    {
+      "zone_id": "FOH",
+      "zone_name": "F.O.H",
+      "sku_zone": "FLOOR",
+      "description": "Front of house / main floor aisle",
+      "camera_ids": ["CAM_FLOOR_01"]
+    },
+    {
+      "zone_id": "MAKEUP_UNIT",
+      "zone_name": "Makeup Unit",
+      "sku_zone": "MAKEUP",
+      "description": "Central makeup unit/table",
+      "camera_ids": ["CAM_FLOOR_01"]
+    },
+    {
+      "zone_id": "MAYBELLINE",
+      "zone_name": "Maybelline",
+      "sku_zone": "MAKEUP",
+      "description": "Maybelline brand bay - bottom left",
+      "camera_ids": ["CAM_FLOOR_01"]
+    },
+    {
+      "zone_id": "FACES_CANADA",
+      "zone_name": "Faces Canada",
+      "sku_zone": "MAKEUP",
+      "description": "Faces Canada brand bay",
+      "camera_ids": ["CAM_FLOOR_01"]
+    },
+    {
+      "zone_id": "LAKME_MAKEUP",
+      "zone_name": "Lakme",
+      "sku_zone": "MAKEUP",
+      "description": "Lakme makeup brand bay",
+      "camera_ids": ["CAM_FLOOR_01"]
+    },
+    {
+      "zone_id": "COLORBAR_SUGAR",
+      "zone_name": "Colorbar + Sugar",
+      "sku_zone": "MAKEUP",
+      "description": "Colorbar and Sugar brand bay",
+      "camera_ids": ["CAM_FLOOR_01"]
+    },
+    {
+      "zone_id": "SWISS_BEAUTY",
+      "zone_name": "Swiss Beauty",
+      "sku_zone": "MAKEUP",
+      "description": "Swiss Beauty brand bay",
+      "camera_ids": ["CAM_FLOOR_01"]
+    },
+    {
+      "zone_id": "RENEE_NY_BAE",
+      "zone_name": "Renee NY Bae",
+      "sku_zone": "MAKEUP",
+      "description": "Renee and NY Bae brand bay",
+      "camera_ids": ["CAM_FLOOR_01"]
+    },
+    {
+      "zone_id": "ALPS_GOODNESS",
+      "zone_name": "Alps Goodness",
+      "sku_zone": "SKINCARE",
+      "description": "Alps Goodness brand bay",
+      "camera_ids": ["CAM_FLOOR_01"]
+    },
+    {
+      "zone_id": "STREAX",
+      "zone_name": "Streax",
+      "sku_zone": "HAIR",
+      "description": "Streax hair brand bay - bottom right",
+      "camera_ids": ["CAM_FLOOR_01"]
+    },
+    {
+      "zone_id": "BILLING",
+      "zone_name": "Cash Counter",
+      "sku_zone": "BILLING",
+      "description": "Cash counter / billing zone",
+      "camera_ids": ["CAM_BILLING_01"]
+    },
+    {
+      "zone_id": "PMU",
+      "zone_name": "PMU",
+      "sku_zone": "PMU",
+      "description": "PMU service area - permanent makeup",
+      "camera_ids": ["CAM_BILLING_01"]
+    }
+  ]
+}

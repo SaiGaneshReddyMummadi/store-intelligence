@@ -1,0 +1,28 @@
+FROM python:3.11-slim
+
+WORKDIR /app
+
+# System deps for OpenCV
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    libglib2.0-0 libsm6 libxext6 libxrender-dev libgomp1 \
+    curl wget \
+    && rm -rf /var/lib/apt/lists/*
+
+# Python deps (full CV stack)
+COPY requirements-pipeline.txt .
+RUN pip install --upgrade pip && \
+    pip install --no-cache-dir \
+    --trusted-host pypi.org \
+    --trusted-host files.pythonhosted.org \
+    -r requirements-pipeline.txt
+
+# Pipeline source
+COPY pipeline/ ./pipeline/
+COPY pos_transactions.csv ./pos_transactions.csv
+COPY store_layout.json ./store_layout.json
+
+RUN mkdir -p /output /clips
+
+WORKDIR /app/pipeline
+
+CMD ["bash", "run.sh"]

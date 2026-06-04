@@ -1,0 +1,10 @@
+ultralytics==8.2.0
+opencv-python-headless==4.9.0.80
+numpy==1.26.4
+requests==2.31.0
+Pillow==10.3.0
+#torch==2.2.2
+#torchvision==0.17.2
+# For simulated mode (no GPU required):
+# Remove torch/torchvision above if running CPU-only;
+# ultralytics will auto-select CPU
